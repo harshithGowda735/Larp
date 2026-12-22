@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>LeetFly Brain</title>
+    <meta
+      name="description"
+      content="A real fruit-fly brain, wired neuron by neuron from the MaleCNS connectome, learns which algorithm a LeetCode problem needs. Watch its 141,781 neurons spark while it learns."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="LeetFly: a real fruit-fly brain learns LeetCode" />
+    <meta
+      property="og:description"
+      content="141,781 real neurons. Watch a fly's learning centre spark with dopamine as it learns to spot algorithms, then watch a 3D fruit fly fly to the technique it smells."
+    />
+    <meta property="og:image" content="%SITE_URL%og-brain.png" />
+    <meta property="og:url" content="%SITE_URL%" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="%SITE_URL%og-brain.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600;700&display=swap"
+    />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='38' fill='%2303040a' stroke='%2366f0ff' stroke-width='8'/><circle cx='50' cy='50' r='12' fill='%23ffb35c'/></svg>" />
+  </head>
+  <body>
+    <div id="stage"></div>
+
+    <header class="topbar">
+      <div class="brand">
+        <span class="logo">LeetFly</span>
+        <span class="tagline">a real fly brain learns to spot algorithms</span>
+      </div>
+      <div class="top-actions">
+        <div class="seg" role="group" aria-label="Mode" id="modes">
+          <button data-mode="smell" class="on">Smell</button>
+          <button data-mode="learn" disabled title="Loading…">Watch it learn</button>
+          <button data-mode="evolve" disabled title="Loading…">Evolve a nose</button>
+          <button data-mode="transplant" disabled title="Loading…">Nose transplant</button>
+        </div>
+        <div class="seg" role="group" aria-label="Wiring" id="wiring">
+          <button id="wire-real" class="on" title="The fly's measured wiring from the MaleCNS connectome">Real wiring</button>
+          <button id="wire-scrambled" title="Same neurons, inputs rewired at random (degree-preserving)">Scrambled</button>
+        </div>
+        <button id="toggle-resting" class="ghost" title="Show or hide neurons that are not firing">Hide resting</button>
+        <button id="about-open" class="ghost">About</button>
+        <nav class="site-nav" aria-label="Pages">
+          <a href="./index.html" aria-current="page">Learning brain</a>
+          <a href="./anatomy.html">Anatomy</a>
+          <a href="./fly.html">Fly</a>
+        </nav>
+      </div>
+    </header>
+
+    <div class="counters mono" id="counters"></div>
+
+    <aside class="panel" id="panel">
+      <section id="mode-learn" hidden>
+        <h2>Watch it learn LeetCode</h2>
+        <p class="lede">
+          The fly starts naive, with every output synapse at full strength. Problems from LeetCode's history stream
+          in, oldest first. Each one makes its Kenyon cells fire; then dopamine rewards the compartments of its true
+          techniques and punishes the rest. That is the fly's only way to learn.
+        </p>
+        <div class="replay">
+          <button id="learn-play" class="primary slim">Play</button>
+          <div class="seg" role="group" aria-label="Speed" id="learn-speed">
+            <button data-speed="2">1×</button>
+            <button data-speed="10" class="on">10×</button>
+            <button data-speed="100">100×</button>
+          </div>
+          <button id="learn-reset" class="link">Reset</button>
+        </div>
+        <p class="mono" id="learn-progress"></p>
+        <div class="now-learning" id="learn-now"></div>
+        <svg id="learn-curve" class="curve" role="img" aria-label="Accuracy on future problems as the fly learns"></svg>
+        <p class="note" id="learn-note"></p>
+      </section>
+
+      <section id="mode-evolve" hidden>
+        <h2>Evolve a nose for algorithms</h2>
+        <p class="lede">
+          Evolution may change only the male fly's <b>nose</b>: which receptor each glomerulus expresses, and how many
+          sensory neurons it gets (a fixed budget). His brain wiring stays exactly as measured. Fitness is how well the
+          fly then learns techniques on past problems.
+        </p>
+        <div class="replay">
+          <button id="play" class="ghost">Play</button>
+          <input type="range" id="gen" min="0" max="30" value="30" aria-label="Generation" />
+          <span id="gen-label" class="mono"></span>
+        </div>
+        <svg id="curve" class="curve" role="img" aria-label="Fitness over generations"></svg>
+        <p class="muted small">Bead colour: the technique its receptor smells most. Bead size: its sensory neurons.</p>
+        <div class="swatches" id="tech-legend"></div>
+        <h3>What evolution bought</h3>
+        <table class="compare" id="evolve-scores"></table>
+        <p class="note" id="evolve-note"></p>
+      </section>
+
+      <section id="mode-transplant" hidden>
+        <h2>Nose transplant: male → female</h2>
+        <p class="lede">
+          Left: the male fly (MaleCNS) with his evolved nose. Right: a female fly (FlyWire) with her own wiring. Her
+          brain learns with whatever nose you give her.
+        </p>
+        <div class="seg wide" role="group" aria-label="Her nose" id="female-nose">
+          <button data-nose="born" class="on">Born nose</button>
+          <button data-nose="evolved">Her evolved nose</button>
+          <button data-nose="transplant">His nose</button>
+        </div>
+        <table class="compare" id="transplant-scores"></table>
+        <div id="transplant-summary" class="summary"></div>
+        <h3>Try a problem on both flies</h3>
+        <div class="chips" id="examples2"></div>
+        <div class="both" id="both-guesses"></div>
+      </section>
+
+      <section id="mode-smell">
+        <h2>Give the fly a problem</h2>
+        <input id="title" placeholder="Title (optional)" autocomplete="off" />
+        <textarea id="desc" rows="6" placeholder="Paste a LeetCode problem statement, constraints included…"></textarea>
+        <div class="chips" id="examples"></div>
+        <button id="smell" class="primary">Let the fly smell it</button>
+      </section>
+
+      <section id="result" hidden>
+        <p class="pipeline" id="pipeline"></p>
+        <h3>The fly thinks this needs</h3>
+        <ol class="guesses" id="guesses"></ol>
+        <div class="train">
+          <p>Was its top guess right? Teach it the way flies learn:</p>
+          <div class="train-buttons">
+            <button id="sugar" class="sugar">Right: give sugar</button>
+            <button id="shock" class="shock">Wrong: shock it</button>
+          </div>
+          <p class="train-note" id="train-note"></p>
+          <button id="reset" class="link">Forget my training</button>
+        </div>
+        <h3>Problems that smell alike <span class="muted">(FlyHash)</span></h3>
+        <ul class="similar" id="similar"></ul>
+      </section>
+    </aside>
+
+    <aside class="scorecard" id="scorecard">
+      <h3>How good is this fly?</h3>
+      <p class="muted">Tested on <b>415</b> problems published after everything it learned from.</p>
+      <table id="scores"></table>
+    </aside>
+
+    <div class="legend" id="legend"></div>
+    <div class="scalebar" id="scalebar"><div class="bar-line"></div><span class="bar-label mono"></span></div>
+    <canvas class="raster" id="raster" aria-label="Spike raster: every spike of the circuit over the last four seconds"></canvas>
+    <div class="tooltip" id="tooltip" hidden></div>
+
+    <div class="loading" id="loading">
+      <div class="loading-inner">
+        <div class="logo">LeetFly</div>
+        <p>Loading 141,781 neurons of a real fruit-fly brain…</p>
+        <div class="bar"><div id="bar-fill"></div></div>
+      </div>
+    </div>
+
+    <dialog id="about">
+      <h2>What am I looking at?</h2>
+      <p>
+        Every dot is one of the <b>141,781 neurons</b> of a real male fruit fly, at the position of its cell body,
+        from the <b>MaleCNS v1.0 connectome</b>: the complete wiring diagram of a fly's nervous system traced from
+        electron microscopy (Janelia, Google &amp; Cambridge, 2026). Inside glow the real shapes of the <b>2,208
+        neurons</b> of its right mushroom body, its centre for learning smells. Each spike travels along the real
+        branches of the neuron that fires it.
+      </p>
+      <p>
+        The fly has no idea what code is. We turn a problem's text into a <b>smell</b>: 51 "receptors" (word-topic
+        detectors learned without labels), one per glomerulus of the antennal lobe. From there on everything is the
+        fly's own wiring:
+        <b>projection neurons</b> → <b>1,880 Kenyon cells</b>. They are wired exactly as measured in the connectome, and
+        the <b>APL</b> neuron lets only the most strongly driven 2.5% fire. Then come the <b>output neurons</b>, whose
+        synapses were trained with <b>dopamine</b>: reward (PAM) or punishment (PPL1), the fly's only learning rule.
+      </p>
+      <p>
+        <b>Honest numbers.</b> On 415 newer problems it never saw, its top guess is a correct technique 40% of the
+        time (always guessing "Dynamic Programming" gets 31%). That's the same as a standard classifier given the same
+        51-channel smell (39%), and below a classifier reading every word (46%). <b>Scrambling its wiring doesn't hurt</b>
+        (40%): for an unnatural task like this, what matters is the architecture, not the fly's specific connections.
+        Which parts of the wiring <i>can</i> matter is the Evolve and Transplant experiment.
+      </p>
+      <p>
+        <b>Can it write code?</b> No. This circuit makes one-step associations. It can't produce a sequence. It can
+        only judge.
+      </p>
+      <p class="credits">
+        Connectome: MaleCNS v1.0 and FlyWire v783 (CC-BY 4.0). Problem metadata: LeetCodeDataset (Apache-2.0); problem
+        text is never stored on this site. LeetCode is a trademark of LeetCode LLC; this project is not affiliated
+        with it. Similar-problem search follows Dasgupta, Stevens &amp; Navlakha (Science, 2017).
+      </p>
+      <button id="about-close" class="primary">Back to the fly</button>
+    </dialog>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
